@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>5·18 민주화운동 인터랙티브 지도</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #1f1f1f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #map {
+      width: 100%;
+      height: 88vh;
+    }
+
+    .leaflet-popup-content button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      border: none;
+      background: #222;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .leaflet-popup-content button:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>5·18 민주화운동 인터랙티브 지도</h1>
+  <p>광주의 민주화운동 주요 장소를 탐색해보세요</p>
+</header>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  //////////////////////////////////////////////////////
+  // 지도 생성
+  //////////////////////////////////////////////////////
+  const map = L.map('map', {
+    zoomAnimation: true,
+    fadeAnimation: true,
+    markerZoomAnimation: true
+  }).setView([35.1550, 126.9150], 13);
+
+  //////////////////////////////////////////////////////
+  // 지도 타일
+  //////////////////////////////////////////////////////
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '© OpenStreetMap contributors',
+      maxZoom: 20
+    }
+  ).addTo(map);
+
+  //////////////////////////////////////////////////////
+  // 장소 데이터 (수정본)
+  //////////////////////////////////////////////////////
+  const locations = [
+    {
+      name: '전남대학교 정문',
+      coords: [35.173141, 126.904512],
+      short: '5·18 민주화운동의 시발점',
+      detail: '항쟁이 최초로 시작된 장소입니다. 1980년 5월 18일 아침, 비상계엄 전국 확대에 따라 휴교령이 내려진 학교에 들어가려던 학생들을 7공수여단 군인들이 곤봉 등으로 무자비하게 구타하며 진압했습니다. 피 흘리는 학생들의 참상이 광주 시내에 알려지면서 시민들이 분노하게 되었고, 이는 대규모 항쟁으로 확산되는 결정적 계기가 되었습니다.',
+      image: '전남대정문.png'
+    },
+    {
+      name: '광주역 광장',
+      coords: [35.165352, 126.909215],
+      short: '5월 20일 야간 시민 집결 및 발포 현장',
+      detail: '외부와의 연락이 끊긴 상황에서 시민들이 모여 정보를 교환하던 주요 거점이었습니다. 1980년 5월 20일 밤, 광주역 광장에서 시위 군중을 향해 계엄군의 발포가 자행되어 수많은 사상자가 발생했습니다. 이튿날 아침 시민들이 리어카에 시신 2구를 싣고 금남로로 향하면서, 무자비한 폭력에 맞서 시민들이 스스로를 무장하게 되는 슬프고도 분노스러운 역사를 간직한 곳입니다.',
+      image: '광주역.png'
+    },
+    {
+      name: '전일빌딩245',
+      coords: [35.148335, 126.918816],
+      short: '계엄군 헬기 사격의 참혹한 증거',
+      detail: '금남로 일대에서 가장 높은 건물이었던 전일빌딩은 항쟁 당시 시민군이 계엄군에 맞서 싸우던 주요 거점 중 하나였습니다. 2016년 건물 리모델링을 위한 조사 과정에서 10층 내외부를 중심으로 무려 245개의 헬기 기총소사 탄흔이 발견되었습니다. 이는 신군부가 비무장 시민들을 향해 헬기에서 무차별 사격까지 자행했다는 명백하고 참혹한 역사적 증거입니다. 현재는 5·18의 진실을 알리고 아픔을 기억하는 복합문화공간으로 재탄생했습니다.',
+      image: '전일빌딩245.jpg'
+    },
+    {
+      name: '금남로',
+      coords: [35.149658, 126.915788],
+      short: '수십만 시민의 항쟁로이자 대동정신의 현장',
+      detail: '항쟁 기간 내내 수십만 명의 시민들이 모여 계엄령 철폐와 민주주의를 외쳤던 중심 거리입니다. 5월 20일에는 택시와 버스 기사들이 전조등을 켜고 경적을 울리며 거대한 차량 시위를 벌여 시민들에게 큰 용기를 주었으며, 무력 진압 속에서도 시민들이 하나 되어 부상자들을 위한 헌혈에 동참하고 주먹밥을 나누던 숭고한 대동(大同)정신의 현장이기도 합니다. 그러나 5월 21일, 이곳에 운집한 시민들을 향해 무차별적인 집단발포가 자행된 슬픈 역사도 품고 있습니다.',
+      image: '금남로.png'
+    },
+    {
+      name: '옛 전남도청 (5·18 민주광장 분수대)',
+      coords: [35.147440, 126.920000], // 요청하신 분수대 위치로 좌표 수정 완료
+      short: '시민 자치 공동체의 중심이자 최후 항전지',
+      detail: '5·18 민주화운동 기간 동안 시민군의 본부이자 시민수습대책위원회가 활동했던 심장부입니다. 도청 앞 분수대 광장에서는 매일같이 궐기대회(민족민주화대성회)가 열려 시민들이 자유롭게 발언하고 토론하며 성숙한 자치 공동체를 형성했습니다. 5월 27일 새벽, 계엄군의 무력 진압에 맞서 "우리를 잊지 말아달라"는 애타는 외침과 함께 마지막까지 도청을 사수하던 시민군들이 산화한 숭고한 최후의 항전지입니다.',
+      image: '전남도청.png'
+    }
+  ];
+
+  //////////////////////////////////////////////////////
+  // 정보 패널 함수
+  //////////////////////////////////////////////////////
+  function showInfo(location) {
+    map.flyTo(
+      location.coords,
+      18,
+      {
+        animate: true,
+        duration: 1.5
+      }
+    );
+
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 500);
+
+    const oldPanel = document.getElementById('infoPanel');
+    if (oldPanel) {
+      oldPanel.remove();
+    }
+
+    const panel = document.createElement('div');
+    panel.id = 'infoPanel';
+
+    panel.style.position = 'fixed';
+    panel.style.top = '20px';
+    panel.style.right = '20px';
+    panel.style.width = '360px';
+    panel.style.maxHeight = '85vh';
+    panel.style.overflowY = 'auto';
+    panel.style.background = 'white';
+    panel.style.padding = '25px';
+    panel.style.borderRadius = '15px';
+    panel.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
+    panel.style.zIndex = '9999';
+    panel.style.animation = 'fadeIn 0.5s';
+
+    panel.innerHTML = `
+      <h2 style="margin-top: 0; margin-bottom: 5px; color: #111;">
+        ${location.name}
+      </h2>
+
+      <p style="color: #d32f2f; font-weight: bold; margin-top: 0; font-size: 15px;">
+        ${location.short}
+      </p>
+
+      <div style="margin: 15px 0; border-radius: 10px; overflow: hidden; background: #eee;">
+        <img
+          src="${location.image}"
+          alt="${location.name} 관련 이미지"
+          onerror="this.style.display='none'"
+          style="width: 100%; display: block; border-radius: 10px;"
+        >
+      </div>
+
+      <p style="font-size: 14px; line-height: 1.7; color: #333; text-align: justify; word-break: keep-all;">
+        ${location.detail}
+      </p>
+
+      <button
+        id="closeBtn"
+        style="
+          width: 100%;
+          margin-top: 15px;
+          padding: 12px;
+          border: none;
+          background: #222;
+          color: white;
+          font-weight: bold;
+          border-radius: 10px;
+          cursor: pointer;
+        "
+      >
+        닫기
+      </button>
+    `;
+
+    document.body.appendChild(panel);
+
+    document.getElementById('closeBtn').onclick = () => {
+      panel.remove();
+    };
+  }
+
+  //////////////////////////////////////////////////////
+  // 마커 생성
+  //////////////////////////////////////////////////////
+  locations.forEach(location => {
+    const marker = L.marker(location.coords).addTo(map);
+
+    marker.bindPopup(`
+      <b style="font-size: 14px;">${location.name}</b><br>
+      <span style="font-size: 12px; color: #666; display: inline-block; margin-top: 5px;">
+        ${location.short}
+      </span><br>
+      <button onclick="window.selectLocation('${location.name}')">
+        역사적 배경 자세히 보기
+      </button>
+    `);
+  });
+
+  window.selectLocation = function(name) {
+    const location = locations.find(l => l.name === name);
+    if (location) {
+      showInfo(location);
+    }
+  };
+
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>

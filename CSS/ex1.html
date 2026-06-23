@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>1418</title>
+    </head>
+    <style>
+        table tbody tr:hover {
+            background-color: blue;
+        }
+
+        table tbody tr:nth-child(odd) {
+            background-color: pink;
+        }
+
+        span {
+            font-size: 100%;
+            font-weight: bold;
+            animation: textbig 5s infinite;
+        }
+
+        @keyframes textbig  {
+            0% {
+                font-size: 100%;
+            }
+
+            50% {
+                font-size: 500%;    
+            }
+
+            100% {
+                font-size: 100%;
+            }
+        }
+
+    </style>
+    <body>
+
+        <header>
+        </header>
+        <section>
+            <table border="1">
+                <thead></thead>
+                <tbody>
+                <tr><td>홀수</td><td>홀수</td><td>홀수</td></tr>
+                <tr><td>짝수</td><td>짝수</td><td>짝수</td></tr>
+                <tr><td>홀수</td><td>홀수</td><td>홀수</td></tr>
+                <tr><td>짝수</td><td>짝수</td><td>짝수</td></tr>
+                <tr><td>홀수</td><td>홀수</td><td>홀수</td></tr>
+                <tr><td>짝수</td><td>짝수</td><td>짝수</td></tr>
+                </tbody>
+                <tfoot></tfoot>
+            </table>
+            <span>당첨</span>
+            입력: <input type="text">
+        </section>
+    </body>
+</html>

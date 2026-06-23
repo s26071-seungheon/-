@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>프로젝트 목록</title>
+        <style>
+            header ul {
+                background: orange;
+            }
+
+            header ul li a {
+                color: blue;
+            }
+
+            header ul li a:hover{
+                color: red;
+            }
+
+            .container {
+                display: flex;
+                gap: 24px;
+                margin-bottom: 24px;
+            }
+
+            .photo {
+                box-sizing: border-box;
+                width: 500px;
+                height: 300px;
+                border: 3px solid black;
+                background-position: center;
+                background-size: cover;
+                flex-shrink: 0;
+            }
+
+            .textbox {
+                border: 3px solid black;
+            }
+
+            h3 {
+                color: blue;
+            }
+
+            footer {
+                background: cyan;
+                color: blue;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <ul>
+                <li><a href="메인 페이지.html">메인 페이지</a></li>
+                <li><a href="프로젝트 목록.html">프로젝트 목록</a></li>
+                <li><a href="기술 목록.html">기술 목록</a></li>
+            </ul>
+        </header>
+        <section>
+            <h1>프로젝트 목록</h1>
+            <div class="container">
+            <div class="photo" style="background-image: url('ai 여행지 추천.png');"></div>
+            <div class="textbox">
+                <h3>ai 여행지 추천 프로그램</h3>
+                <p>
+                    AI 여행지 추천 프로그램은 사용자의 취향, 예산, 국내로 가고싶은지 해외로 가고싶은지를 사용자가 입력하면 AI가 그에 맞춰 여행지를 추천해주고 추천한 이유와 세부일정까지 짜주는 프로그램이다.
+                    예를 들면 취향은 힐링, 예산은 70만원, 국내로 정했을 때 강원도를 추천해주고 강원도를 추천해준 이유와 강원도에서 할 세부일정을 추천해준다.
+                </p>
+            </div>
+            </div>
+            <div class="container">
+                <div class="photo" style="background-image: url('광주 인터랙티브 지도.png');"></div>
+                <div class="textbox">
+                    <h3>광주 5.18 인터랙티브 지도</h3>
+                    <p>
+                        5.18 인터랙티브 지도는 5.18 민주화운동이 일어났던 곳과 주요 장소를 인터랙티브 지도로 만들었고 그 장소가 표식으로 되어있다.
+                         그리고 그 표식을 누르면 그 장소의 사진과 설명이 나오며 전남대정문, (구)전남도청, 금남로, 광주역등등 여러 장소를 인터랙티브 지도로 만들었다.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            COPY GSM 한승헌
+        </footer>
+    </body>
+</html>

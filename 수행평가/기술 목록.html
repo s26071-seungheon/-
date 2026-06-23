@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>기술 목록</title>
+        <style>
+            header ul {
+                background: orange;
+            }
+
+            header ul li a {
+                color: blue;
+            }
+
+            header ul li a:hover{
+                color: red;
+            }
+
+            .container {
+                display: flex;
+                gap: 24px;
+                margin-bottom: 100px;
+            }
+            .languageBox {
+                border: 3px solid black;
+                text-align: center;
+                width: 150px;
+                height: 100px;
+            }
+
+            .textBox {
+                border: 3px solid black;
+            }
+
+            span {
+                animation: anima 5s infinite;
+            }
+
+            @keyframes anima {
+                0% {color: blue;}
+                33% {color: green;}
+                66% {color: red;}
+                100% {color: blue;}
+            }
+
+            footer {
+                background: cyan;
+                color: blue;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <ul>
+                <li><a href="메인 페이지.html">메인 페이지</a></li>
+                <li><a href="프로젝트 목록.html">프로젝트 목록</a></li>
+                <li><a href="기술 목록.html">기술 목록</a></li>
+            </ul>
+        </header>
+        <section>
+            <h1>기술 목록</h1>
+            <div class="container">
+            <div class="languageBox">
+                <h3>자바</h3>
+            </div>
+            <div class="textBox">
+                <p>
+                    자바는 객체지향 언어로 다형성, 상속, 캡슐화, 추상화 4가지 속성이 있다.
+                    캡슐화는 객체와 기능을 모아둔 것이고, 상속은 자식 클래스가 부모 클래스를 물려 받는 것,
+                     추상화는 구현 없이 설계도만 만들어 놓은 것 다형성은 여러 종류의 타입이 될 수 있는 것을 뜻한다.
+                     자바를 통해 CRUD게시판도 만들어보고 회원가입/로그인 기능도 만들어보았다.
+                </p>
+            </div>
+            </div>
+            <div class="container">
+                <div class="languageBox">
+                    <h3>파이썬</h3>
+                </div>
+                <div class="textBox">
+                    <p>
+                        인터프리터 방식의 고급 언어로 매우 사용하기 쉬우며 간단하다.
+                        자바와 달리 타입을 정의 할 필요가 없고 숫자면 숫자 타입같이 알아서 정해준다.
+                        인터프리터 방식이라 한 줄 씩 읽는다는 점이 있고 한 줄 씩 읽다 보니까
+                        한 번에 읽는 C언어보단 실행속도가 느리다.
+                        이 파이썬을 프로젝트 목록에 있는 광주 5.18 인터랙티브 지도를 만들기도 하였다.
+                    </p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="languageBox">
+                    <h3><span>HTML5/CSS3</span></h3>
+                </div>
+                <div class="textBox">
+                    <p>
+                        HTML5와 CSS3는 주로 프론트엔드가 사용하고 HTML5/CSS3로 일반 사용자가 보고 사용 할
+                        보이는 화면을 만드는 데 사용한다. HTML5의 태그로 기본 형태를 잡으며 CSS3가 HTML5로
+                        만든 태그를 예쁘게 다듬어주고 꾸며주는 형식이다.
+                        자바로 CRUD게시판 만들 때 보이는 게시판 화면은 HTML로 만들기도 하였다.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            저작권 한승헌한테 있음
+        </footer>
+    </body>
+</html>
